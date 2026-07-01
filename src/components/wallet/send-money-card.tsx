@@ -59,7 +59,7 @@ export function SendMoneyCard({ onChange }: { onChange: () => Promise<void> }) {
           <Label>Recipient email</Label>
           <Input
             type="email"
-            placeholder="bob@example.com"
+            placeholder="name@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />

@@ -50,13 +50,20 @@ export function BalanceCard({
         <CardTitle>Balance</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        {loading ? (
-          <Skeleton className="h-10 w-40" />
-        ) : (
-          <div className="text-4xl font-semibold tracking-tight">
-            {account ? formatMoney(account.balanceMinor, account.currency) : '—'}
-          </div>
-        )}
+        <div className="space-y-1">
+          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            Available balance
+          </p>
+          {loading ? (
+            <Skeleton className="h-10 w-40" />
+          ) : (
+            <div className="text-4xl font-semibold tracking-tight tabular-nums">
+              {account
+                ? formatMoney(account.balanceMinor, account.currency)
+                : '—'}
+            </div>
+          )}
+        </div>
         <div className="flex gap-2">
           <Input
             placeholder="Amount (e.g. 50.00)"
@@ -70,7 +77,7 @@ export function BalanceCard({
           </Button>
         </div>
         <p className="text-xs text-muted-foreground">
-          Add demo funds to your wallet.
+          Add funds to your wallet.
         </p>
       </CardContent>
     </Card>

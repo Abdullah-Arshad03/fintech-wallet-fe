@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Loader2 } from 'lucide-react';
+import { Loader2, LogOut, Wallet } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { BalanceCard } from '@/components/wallet/balance-card';
@@ -61,32 +61,60 @@ export default function DashboardPage() {
     );
   }
 
-  return (
-    <div className="mx-auto w-full max-w-4xl space-y-6 p-4 md:p-6">
-      <header className="flex items-center justify-between">
-        <div>
-          <h1 className="flex items-center gap-2 text-xl font-semibold">
-            Fintech Wallet
-            {refreshing && (
-              <Loader2 className="size-4 animate-spin text-muted-foreground" />
-            )}
-          </h1>
-          <p className="text-sm text-muted-foreground">
-            {user.name} · {user.email}
-          </p>
-        </div>
-        <Button
-          variant="outline"
-          onClick={() => {
-            logout();
-            router.replace('/login');
-          }}
-        >
-          Log out
-        </Button>
-      </header>
+  const initials = user.name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
 
-      <div className="grid gap-6 md:grid-cols-2">
+  return (
+    <>
+      <div className="sticky top-0 z-20 mx-auto w-full max-w-4xl px-4 pt-4 md:px-6">
+        <header className="flex items-center justify-between gap-3 rounded-3xl bg-zinc-900 px-3 py-2.5 text-white shadow-lg">
+          <div className="flex items-center gap-3 pl-1">
+            <div className="flex size-10 items-center justify-center rounded-full bg-white text-zinc-900">
+              <Wallet className="size-5" />
+            </div>
+            <div className="leading-tight">
+              <p className="flex items-center gap-2 font-semibold tracking-tight">
+                Fintech Wallet
+                {refreshing && (
+                  <Loader2 className="size-3.5 animate-spin text-white/60" />
+                )}
+              </p>
+              <p className="hidden text-xs text-white/50 sm:block">
+                Send, track &amp; understand your money
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3 pr-1">
+            <div className="hidden text-right leading-tight sm:block">
+              <p className="text-sm font-semibold text-white">{user.name}</p>
+              <p className="text-xs text-white/50">{user.email}</p>
+            </div>
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-sm font-semibold text-zinc-900">
+              {initials}
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Log out"
+              className="rounded-full text-white hover:bg-white/10 hover:text-white"
+              onClick={() => {
+                logout();
+                router.replace('/login');
+              }}
+            >
+              <LogOut className="size-4" />
+            </Button>
+          </div>
+        </header>
+      </div>
+
+      <main className="mx-auto w-full max-w-4xl space-y-6 p-4 pt-8 md:p-6 md:pt-10">
+        <div className="grid gap-6 md:grid-cols-2">
         <BalanceCard account={account} loading={initialLoading} onChange={reload} />
         <SendMoneyCard onChange={reload} />
       </div>
@@ -108,6 +136,7 @@ export default function DashboardPage() {
           <InsightsCard insights={insights} loading={initialLoading} />
         </TabsContent>
       </Tabs>
-    </div>
+      </main>
+    </>
   );
 }
